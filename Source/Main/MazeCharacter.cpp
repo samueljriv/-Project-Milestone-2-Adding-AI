@@ -36,14 +36,15 @@ void AMazeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 	PlayerInputComponent->BindAxis(TEXT("Rotate"), this, &AMazeCharacter::Rotate);
 }
 
+// Flipped because the model is weirdly setup 
 void AMazeCharacter::MoveFB(float value)
 {
-	AddMovementInput(GetActorForwardVector(), value * moveSpeed);
+	AddMovementInput(-GetActorRightVector(), value * moveSpeed);
 }
 
 void AMazeCharacter::MoveLR(float value)
 {
-	AddMovementInput(-GetActorRightVector(), value * moveSpeed);
+	AddMovementInput(GetActorForwardVector(), value * moveSpeed);
 }
 
 void AMazeCharacter::Rotate(float value)
